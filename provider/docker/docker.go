@@ -27,13 +27,6 @@ import (
 	"github.com/traefik/traefik/version"
 )
 
-const (
-	// DockerAPIVersion is a constant holding the version of the Provider API traefik will use
-	DockerAPIVersion = "1.24"
-	// SwarmAPIVersion is a constant holding the version of the Provider API traefik will use.
-	SwarmAPIVersion = "1.24"
-)
-
 var _ provider.Provider = (*Provider)(nil)
 
 // Provider holds configurations of the provider.
@@ -112,13 +105,7 @@ func (p *Provider) createClient() (client.APIClient, error) {
 		"User-Agent": "Traefik " + version.Version,
 	}
 
-	apiVersion := DockerAPIVersion
-
-	if p.SwarmMode {
-		apiVersion = SwarmAPIVersion
-	}
-
-	return client.NewClient(p.Endpoint, apiVersion, httpClient, httpHeaders)
+	return client.NewClient(p.Endpoint, "", httpClient, httpHeaders)
 }
 
 // Provide allows the docker provider to provide configurations to traefik
